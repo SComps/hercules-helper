@@ -387,7 +387,7 @@ Options:
        --version      prints version info and exits
   -p,  --prompts      print a prompt before each major step
        --beeps        beep at each prompt
-       --flavor=      specify major flavor: aethra, sdl-hyperion, etc.
+       --flavor=      specify major flavor: aethra, sdl-hyperion, 3800, etc.
        --config=FILE  specify config file containing options
   -s,  --sudo         use 'sudo' for installing
        --askpass      use 'sudo -A' askpass helper
@@ -2101,7 +2101,7 @@ if (! $opt_override_detect_only); then
     # Check for a valid "flavor"
     if [ -z "$opt_flavor" ]; then
         error_msg "--flavor= is not specified.  You must specify either:"
-        error_msg "--flavor=aethra or --flavor=sdl-hyperion"
+        error_msg "--flavor=aethra, --flavor=sdl-hyperion, or --flavor=3800"
         exit 1
     elif [ "$opt_flavor" == "sdl-hyperion" ]; then
         verbose_msg "--flavor=sdl-hyperion specified.  Build style: SDL-Hyperion"
@@ -2110,6 +2110,9 @@ if (! $opt_override_detect_only); then
         opt_flavor="sdl-hyperion"
     elif [ "$opt_flavor" == "aethra" ]; then
         verbose_msg "--flavor=aethra specified.  Build style: Hercules Aethra"
+    elif [ "$opt_flavor" == "3800" ] || [ "$opt_flavor" == "hyperion-3800" ]; then
+        verbose_msg "--flavor=3800 specified.  Build style: SDL-Hyperion-3800"
+        opt_flavor="3800"
     else
         error_msg "--flavor=$opt_flavor is not supported!"
         exit 1
